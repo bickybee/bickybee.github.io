@@ -9,6 +9,7 @@ import { PROJECTS } from '../../data/projects';
 import { SkillCollection } from './SkillCollection';
 import { ResponsiveImage } from '../../components/ResponsiveImage';
 import { MarkdownBodyImage } from './MarkdownBodyImage';
+import { ArtGallery } from './ArtGallery';
 
 interface IconMapping {
     [key: string]: IconDefinition;
@@ -89,6 +90,7 @@ export function ProjectPage() {
                     >
                         {projectText}
                     </Markdown>
+                    {projectData.id === 'art' && <ArtGallery />}
                 </div>
             </div>
         </div>
