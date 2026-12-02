@@ -31,15 +31,18 @@
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 1rem;
   scroll-behavior: smooth;
-  scrollbar-color: #b6b6b6 transparent;
+  scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
 
-.scrollNext {
+.artworkRow::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollControl {
   position: absolute;
   z-index: 2;
   top: calc((100% - 3.5rem) / 2);
-  right: 1rem;
   display: grid;
   place-items: center;
   width: 3rem;
@@ -51,6 +54,18 @@
   box-shadow: var(--box-shadow);
   cursor: pointer;
   transform: translateY(-50%);
+}
+
+.scrollPrevious {
+  left: 1rem;
+}
+
+.scrollNext {
+  right: 1rem;
+}
+
+.scrollControl:hover {
+  background: white;
 }
 
 .artwork {
@@ -71,7 +86,8 @@
 .artwork:focus-visible,
 .closeButton:focus-visible,
 .navigationButton:focus-visible,
-.scrollNext:focus-visible {
+.scrollControl:focus-visible,
+.artworkRow:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
 }

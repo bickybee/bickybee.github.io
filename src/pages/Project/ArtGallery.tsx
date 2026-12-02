@@ -20,6 +20,7 @@ type ArtworkRowProps = {
 function ArtworkRow({ gallery, galleryIndex, onSelectArtwork }: ArtworkRowProps) {
   const rowRef = useRef<HTMLDivElement>(null);
   const [hasMore, setHasMore] = useState(false);
+  const [hasPrevious, setHasPrevious] = useState(false);
 
   useEffect(() => {
     const row = rowRef.current;
@@ -27,6 +28,7 @@ function ArtworkRow({ gallery, galleryIndex, onSelectArtwork }: ArtworkRowProps)
 
     const updateScrollState = () => {
       setHasMore(row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
+      setHasPrevious(row.scrollLeft > 1);
     };
 
     updateScrollState();
@@ -42,6 +44,20 @@ function ArtworkRow({ gallery, galleryIndex, onSelectArtwork }: ArtworkRowProps)
     };
   }, []);
 
+  const scrollToArtwork = (artwork: Element) => {
+    const row = rowRef.current;
+    if (!row) return;
+
+    const rowRect = row.getBoundingClientRect();
+    const scrollPadding = Number.parseFloat(window.getComputedStyle(row).scrollPaddingLeft) || 0;
+    const artworkLeft = artwork.getBoundingClientRect().left;
+
+    row.scrollTo({
+      left: row.scrollLeft + artworkLeft - rowRect.left - row.clientLeft - scrollPadding,
+      behavior: 'auto',
+    });
+  };
+
   const scrollToNextArtwork = () => {
     const row = rowRef.current;
     if (!row) return;
@@ -54,16 +70,42 @@ function ArtworkRow({ gallery, galleryIndex, onSelectArtwork }: ArtworkRowProps)
     );
     if (!nextArtwork) return;
 
-    const nextArtworkLeft = nextArtwork.getBoundingClientRect().left;
-    row.scrollTo({
-      left: row.scrollLeft + nextArtworkLeft - rowRect.left - row.clientLeft - scrollPadding,
-      behavior: 'auto',
-    });
+    scrollToArtwork(nextArtwork);
+  };
+
+  const scrollToPreviousArtwork = () => {
+    const row = rowRef.current;
+    if (!row) return;
+
+    const rowRect = row.getBoundingClientRect();
+    const scrollPadding = Number.parseFloat(window.getComputedStyle(row).scrollPaddingLeft) || 0;
+    const currentCardStart = rowRect.left + row.clientLeft + scrollPadding + 1;
+    const previousArtwork = Array.from(row.children)
+      .reverse()
+      .find((artwork) => artwork.getBoundingClientRect().right <= currentCardStart)
+      ?? row.firstElementChild;
+
+    if (previousArtwork) scrollToArtwork(previousArtwork);
   };
 
   return (
     <div className={styles.artworkRowFrame}>
-      <div className={styles.artworkRow} ref={rowRef} aria-label={`${gallery.title} artwork`}>
+      <div
+        className={styles.artworkRow}
+        ref={rowRef}
+        role="group"
+        aria-label={`${gallery.title} artwork. Use the left and right arrow keys to scroll.`}
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowLeft' && hasPrevious) {
+            event.preventDefault();
+            scrollToPreviousArtwork();
+          } else if (event.key === 'ArrowRight' && hasMore) {
+            event.preventDefault();
+            scrollToNextArtwork();
+          }
+        }}
+      >
         {gallery.artworks.map((artwork, artworkIndex) => (
           <button
             className={styles.artwork}
@@ -79,9 +121,19 @@ function ArtworkRow({ gallery, galleryIndex, onSelectArtwork }: ArtworkRowProps)
           </button>
         ))}
       </div>
+      {hasPrevious && (
+        <button
+          className={`${styles.scrollControl} ${styles.scrollPrevious}`}
+          type="button"
+          aria-label={`Scroll ${gallery.title} to the previous artwork`}
+          onClick={scrollToPreviousArtwork}
+        >
+          <FontAwesomeIcon icon={faChevronLeft} />
+        </button>
+      )}
       {hasMore && (
         <button
-          className={styles.scrollNext}
+          className={`${styles.scrollControl} ${styles.scrollNext}`}
           type="button"
           aria-label={`Scroll ${gallery.title} to the next artwork`}
           onClick={scrollToNextArtwork}
