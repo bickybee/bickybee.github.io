@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
     id: "art",
     title: "Artwork",
     context: "Personal Work",
-    tagline: "Selected sketches, illustreations, and murals.",
+    tagline: "Selected sketches, illustrations, and murals.",
     tags: ["art"],
     previewImage: "/media/projects/art.jpg",
     contentPath: "/copy/art.md",
