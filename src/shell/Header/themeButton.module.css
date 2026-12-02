@@ -1,3 +1,64 @@
 .themeButton {
-    background-color: rgb(154, 154, 154);
+    position: relative;
+    z-index: 0;
+    /* height: 400px;
+  width: 400px; */
+    border-radius: 155px;
+    overflow: hidden;
+    margin: 12px;
+}
+
+.themeButton:global(.button) {
+    color: #505050;
+    padding: calc(0.5em + 3px) calc(0.75em + 8px);
+    font-weight: 400;
+}
+
+.themeButton::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    left: -100%;
+    top: -100%;
+    width: 200%;
+    height: 200%;
+    background-color: var(--off-white);
+    background-repeat: repeat;
+    background-size: 100%100%, 50%50%;
+    background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+    background-image: linear-gradient(90deg,
+            #f56c97 0%,
+            #ec9238 20%,
+            #3898ec 40%,
+            #82b333 60%,
+            #a952fa 80%,
+            #f56c97 100%);
+    animation: slidebg 5s linear infinite;
+    animation-direction: alternate;
+}
+
+.themeButton::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 3px;
+    top: 3px;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+    background: var(--off-white);
+    border-radius: 155px;
+}
+
+@media screen and (max-width: 900px) {
+
+    .themeButton::before,
+    .themeButton::after {
+        display: none;
+    }
+}
+
+@keyframes slidebg {
+    to {
+        background-position: 20vw;
+    }
 }
