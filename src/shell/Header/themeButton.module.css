@@ -27,13 +27,13 @@
     background-size: 100%100%, 50%50%;
     background-position: 0 0, 100% 0, 100% 100%, 0 100%;
     background-image: linear-gradient(90deg,
-            #ff598d 0%,
-            #ff952b 20%,
-            #309eff 40%,
-            #a2e13b 60%,
-            #a646ff 80%,
-            #ff598d 100%);
-    animation: slidebg 5s linear infinite;
+            #f56c97 0%,
+            #f89635 20%,
+            #94ce38 40%,
+            #3898ec 60%,
+            #a952fa 80%,
+            #f56c97 100%);
+    animation: slidebg 60s linear infinite;
     animation-direction: alternate;
 }
 
@@ -59,6 +59,6 @@
 
 @keyframes slidebg {
     to {
-        background-position: 20vw;
+        background-position: 200vw;
     }
 }
