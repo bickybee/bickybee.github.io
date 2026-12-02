@@ -8,6 +8,14 @@
   box-sizing: border-box;
 }
 
+.gallery .artwork em {
+  text-align: left;
+}
+
+.gallery .lightboxFooter em {
+  text-align: center;
+}
+
 .gallerySection + .gallerySection {
   margin-top: 2rem;
 }
@@ -78,6 +86,7 @@
   border: 0;
   background: transparent;
   color: inherit;
+  font: inherit;
   text-align: left;
   cursor: pointer;
   scroll-snap-align: start;
@@ -118,11 +127,6 @@
   transform: scale(1.04);
 }
 
-.caption {
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
 .lightbox {
   box-sizing: border-box;
   width: min(96vw, 1500px);
@@ -157,6 +161,11 @@
 .lightboxHeader h2,
 .lightboxFooter p {
   margin: 0;
+}
+
+.lightboxFooter p {
+  flex: 1;
+  font-size: 1.2rem;
 }
 
 .lightboxHeader h2 {
@@ -225,7 +234,7 @@
 
 .lightboxFooter span {
   flex: 0 0 auto;
-  color: #666;
+  color: #aaa;
 }
 
 @media (max-width: 900px) {

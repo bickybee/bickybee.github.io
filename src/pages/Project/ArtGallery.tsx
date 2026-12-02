@@ -117,7 +117,7 @@ function ArtworkRow({ gallery, galleryIndex, onSelectArtwork }: ArtworkRowProps)
             <span className={styles.thumbnail}>
               <img src={encodePublicAssetPath(artwork.src)} alt="" loading="lazy" decoding="async" />
             </span>
-            <span className={styles.caption}>{artwork.caption}</span>
+            <em>{artwork.caption}</em>
           </button>
         ))}
       </div>
@@ -245,7 +245,7 @@ export function ArtGallery() {
               </button>
             </div>
             <footer className={styles.lightboxFooter}>
-              <p>{activeArtwork.caption}</p>
+              <p><em>{activeArtwork.caption}</em></p>
               <span>{selection.artworkIndex + 1} / {activeGallery.artworks.length}</span>
             </footer>
           </div>
