@@ -4,18 +4,19 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.3rem;
-    margin-top: 0.7rem;
+    margin-top: auto;
 
 }
 
 .tag {
     float: left;
     font-size: 1rem;
+    font-weight: 500;
     display: block;
-    border-radius: 10px;
-    border-width: 2px;
+    border-radius: 13px;
+    border-width: 3px;
     border-style: solid;
-    padding-top: 2px;
+    padding-top: 5px;
     padding-bottom: 2px;
     padding-left: 8px;
     padding-right: 8px;
