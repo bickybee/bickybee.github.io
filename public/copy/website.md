@@ -8,7 +8,7 @@ Every few years I build a new personal website. The goals are:
 
 The biggest challenge is deciding how to convey my varied skills and experiences in one place. This includes asking myself the question: **should** it all go in one place?
 
-Being so multidisciplinary is a double-edged sword: it's seen as a boon to some and a fault to others. I've decided to lean in anyway!
+Being multidisciplinary is a double-edged sword: it's seen as a boon to some and a fault to others. I've decided to lean in anyway!
 
 # The Design
 
@@ -27,14 +27,14 @@ It's me: I'm made up of all these things!
 
 I mocked up the initial designs in Figma, and returned to Figma when I found that certain pages weren't looking as I'd hoped after being populated with different project data.
 
-The final site I built in React and Javascript, pulling static data from JSON and Markdown files. The background animations were built using Paper.js, a drawing library built upon HTML5 Canvas.
+![Figma screenshot displaying various design alternatives of the website.](/media/personal-site/figma2.png) *Some ideation mock-ups from my Figma board. Nothing crazy, since it's only me working on this project.*
 
-I decided to work from scratch rather than relying heavily on AI to build the website, as one of my goals was to practice front-end engineering. Now that I'm all brushed up, I'd gladly use AI tools to build more quickly the next time.
+The final site I built in React and Typescript, pulling static data from JSON and Markdown files. The background animations were created using Paper.js, a drawing library built upon HTML5 Canvas.
 
-# Future Work
+I decided to work from scratch rather than relying on AI-generated code, as one of my goals was to brush-up on my web development skills. Updating the site a year later, I used copilot to prototype different ways to display images on the Art page, and to implement the final ArtGallery component.
+
+# Additional Work
 
 If I keep tinkering here, these are the next things I would do:
-- Migrate to Typescript!
-- Add more interactivity to the background bubbles, and perhaps additional different visualization options.
-- Improve the algorithm for spacing the bubbles. I currently use a straight-forward, square-based grid, but I could try something more sophisticated like Poisson-Disk sampling or Voronoi partitioning.
-- Move away from ReactMarkdown for the project page content and create my own JSON format instead, to support embedding custom components throughout pages.
+- Add interactivity to the floating background bubbles, and additional visualization options.
+- Improve the algorithm for spacing the floating bubbles. I currently use a straight-forward, square-based grid, but I could try something more sophisticated like Poisson-Disk sampling or Voronoi partitioning.
