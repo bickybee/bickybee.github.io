@@ -55,6 +55,34 @@
       "src": "/media/projects/bhvr-1200.webp"
     }
   ],
+  "/media/projects/jack.png": [
+    {
+      "w": 600,
+      "src": "/media/projects/jack-600.webp"
+    },
+    {
+      "w": 900,
+      "src": "/media/projects/jack-900.webp"
+    },
+    {
+      "w": 1200,
+      "src": "/media/projects/jack-1200.webp"
+    }
+  ],
+  "/media/projects/jurassic-alt.jpg": [
+    {
+      "w": 600,
+      "src": "/media/projects/jurassic-alt-600.webp"
+    },
+    {
+      "w": 900,
+      "src": "/media/projects/jurassic-alt-900.webp"
+    },
+    {
+      "w": 935,
+      "src": "/media/projects/jurassic-alt-935.webp"
+    }
+  ],
   "/media/projects/jurassic.png": [
     {
       "w": 600,
