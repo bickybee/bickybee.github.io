@@ -1,4 +1,18 @@
 {
+  "/media/about/hiking-portrait.jpg": [
+    {
+      "w": 600,
+      "src": "/media/about/hiking-portrait-600.webp"
+    },
+    {
+      "w": 900,
+      "src": "/media/about/hiking-portrait-900.webp"
+    },
+    {
+      "w": 1200,
+      "src": "/media/about/hiking-portrait-1200.webp"
+    }
+  ],
   "/media/about/vicky-portrait-square-overflow.png": [
     {
       "w": 600,
