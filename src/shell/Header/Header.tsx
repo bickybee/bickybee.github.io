@@ -41,8 +41,8 @@ export function Header() {
                     <Link to="/about" className={styles.linkBlue} onClick={onLinkClick}>
                         About
                     </Link>
-                    <a href="/media/Vicky_Bilbily_Resume.pdf" target="_blank" rel="noopener noreferrer" className={styles.linkOrange} onClick={onLinkClick}>
-                        Resume
+                    <a href="/media/VBilbily-CV-2026.pdf" target="_blank" rel="noopener noreferrer" className={styles.linkOrange} onClick={onLinkClick}>
+                        CV
                     </a>
                     <div className={styles.linkGreen}>
                         <ThemeButton />
